@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ef4b3f">
+<title>ویر؛ یادآور کارها</title>
+<link rel="icon" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: گرم، مرتب و دلگرم‌کننده؛ دستیار شخصی یک استاد پرمشغله
+   IDEA: دفترچهٔ برنامهٔ روزانه با نوار روزهای هفته و برگه‌های رنگی اولویت
+   PICTURE: سربرگ مرجانی با حلقهٔ پیشرفت روز و عکس پروفایل؛ فهرست کارها خودِ تصویر است
+   COLOUR and TYPE: زمینهٔ کاغذی گرم، مرجانی برند، فیروزه‌ای برای پیامک، زرد برای تأکید؛ وزیرمتن
+   LAYOUT: سربرگ، نوار روزها، فیلترها، گروه‌های کار، دکمهٔ شناور افزودن و نوار پایین */
+@font-face{font-family:VazirLocal;src:url('Vazirmatn.woff2') format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ef,#131116);--card:light-dark(#fff,#1e1b23);--ink:light-dark(#1c1a21,#f2eef4);--mute:light-dark(#6f6975,#a59eac);--line:light-dark(#ece6df,#2f2a35);--soft:light-dark(#faf7f3,#18161c);--coral:#ef4b3f;--coral2:#ff7a52;--teal:light-dark(#0d7377,#4fc4c6);--sun:#ffbf3c;--p1:#e5302a;--p2:#f08a24;--p3:light-dark(#0f7a80,#4cc0c2);--p4:#8d8894;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Vazirmatn,VazirLocal,Tahoma,sans-serif;overflow-x:clip;padding-bottom:calc(96px + var(--sb))}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(4vw,14px)}
+.ico{width:22px;height:22px;flex:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(150deg,var(--coral2),var(--coral) 55%,#d4322b);color:#fff;border-radius:0 0 34px 34px;padding:calc(18px + var(--st)) 0 22px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 65%);top:-200px;left:-120px}
+.top{display:flex;align-items:center;gap:12px;position:relative}
+.av{width:54px;height:54px;flex:none;border-radius:50%;background:rgba(255,255,255,.22);border:3px solid rgba(255,255,255,.9);overflow:hidden;display:grid;place-items:center;color:#fff;font-size:22px;font-weight:800}
+.av img,.pav img{width:100%;height:100%;object-fit:cover;display:block}
+.av svg,.pav svg{width:58%;height:58%}
+.hi{flex:1}
+.hi b{display:block;font-size:22px;font-weight:800;line-height:1.3}
+.hi span{font-size:14px;opacity:.92}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:22px}
+.brand svg{width:44px;height:44px;border-radius:13px;box-shadow:0 6px 14px rgba(0,0,0,.2)}
+.prog{display:flex;align-items:center;gap:16px;margin-top:18px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:14px 16px;position:relative}
+.ring{width:72px;height:72px;flex:none;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:18px;font-weight:800}
+.prog p{margin:0;font-size:15px;line-height:1.55}
+.prog p strong{font-size:17px}
+.prog small{display:block;opacity:.9;font-size:13px;margin-top:2px}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <button class="av" id="avBtn" aria-label="پروفایل و تنظیمات"><img id="avImg" alt="" hidden><span id="avIni"></span></button>
+      <div class="hi"><b id="hello">سلام!</b><span id="today"></span></div>
+      <div class="brand"><svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffe9e3"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#lg)"/><g transform="rotate(-9 256 270)"><circle cx="256" cy="388" r="30" fill="#ffbf3c"/><path d="M256 104c-74 0-118 54-118 124v70l-38 48c-6 8 0 18 10 18h292c10 0 16-10 10-18l-38-48v-70c0-70-44-124-118-124z" fill="#ef4b3f"/><text x="256" y="300" text-anchor="middle" font-family="Vazirmatn,VazirLocal" font-weight="900" font-size="128" fill="#fff">ویر</text><path d="M232 108c-16-34-58-40-66-18-8 22 38 30 66 18zM280 108c16-34 58-40 66-18 8 22-38 30-66 18z" fill="#ffbf3c"/><circle cx="256" cy="106" r="20" fill="#ffbf3c"/></g></svg></div>
+    </div>
+    <div class="prog">
+      <div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="4"/><circle id="ringC" cx="18" cy="18" r="15.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 100" pathLength="100"/></svg><b id="ringT">۰٪</b></div>
+      <p id="progT"></p>
+    </div>
+  </div>
+</header>
+
+<style>
+.days{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;scroll-snap-align:start;width:60px;min-height:76px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative}
+.day small{font-size:12px;color:var(--mute)}
+.day b{font-size:20px;font-weight:800;line-height:1.2}
+.day i{position:absolute;bottom:7px;width:6px;height:6px;border-radius:50%;background:var(--coral)}
+.day[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.day[aria-pressed=true] small{color:inherit;opacity:.8}
+.day.now:not([aria-pressed=true]){border-color:var(--coral)}
+.tools{display:flex;gap:8px;align-items:center;margin:10px 0 4px}
+.chips{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none;padding:2px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:40px;padding:0 15px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);font-size:14px;font-weight:500}
+.chips button[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff;font-weight:700}
+.sbtn{width:44px;height:44px;flex:none;border-radius:50%;background:var(--card);border:1.5px solid var(--line);display:grid;place-items:center}
+.search{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:999px;padding:0 18px;background:var(--card);font-size:16px;margin-top:8px}
+</style>
+<main class="wrap" id="viewTasks">
+  <div class="days" id="days" aria-label="روزهای هفته"></div>
+  <div class="tools">
+    <div class="chips" id="chips">
+      <button data-f="open" aria-pressed="true">همه</button>
+      <button data-f="urgent" aria-pressed="false">فوری</button>
+      <button data-f="late" aria-pressed="false">عقب‌افتاده</button>
+      <button data-f="sms" aria-pressed="false">با پیامک</button>
+      <button data-f="done" aria-pressed="false">انجام‌شده</button>
+    </div>
+    <button class="sbtn" id="sToggle" aria-label="جست‌وجو"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+  </div>
+  <input class="search" id="q" type="search" placeholder="جست‌وجو در کارها" hidden>
+
+<style>
+.grp{margin:20px 0 8px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800}
+.grp span{font-size:12px;font-weight:700;background:var(--line);color:var(--mute);border-radius:999px;padding:1px 9px}
+.grp.late{color:var(--p1)}
+.list{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.task{background:var(--card);border-radius:20px;padding:14px 14px 10px;position:relative;box-shadow:0 1px 0 var(--line),0 10px 24px -20px rgba(60,20,20,.6);overflow:hidden;animation:in .3s ease}
+.task::before{content:"";position:absolute;inset:0 0 0 auto;width:6px;background:var(--c)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.task.done{opacity:.62}.task.done h3{text-decoration:line-through}
+.th{display:flex;gap:10px;align-items:flex-start}
+.chk{width:30px;height:30px;flex:none;border-radius:10px;border:2.5px solid var(--c);display:grid;place-items:center;margin-top:1px;color:#fff}
+.task.done .chk{background:var(--c)}
+.tb{flex:1}
+.tb h3{margin:0;font-size:17px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+.tb p{margin:2px 0 0;font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+.tag{flex:none;font-size:12px;font-weight:800;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border-radius:8px;padding:2px 9px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:10px 40px 0 0;font-size:13px;color:var(--mute)}
+.meta .t{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.meta .late{color:var(--p1);font-weight:700}.meta .soon{color:var(--p2);font-weight:700}
+.row2{display:flex;align-items:center;gap:6px;margin:10px 40px 0 0;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--soft);border:1.5px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex:none}
+.seg button{min-height:36px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:700;color:var(--mute);display:inline-flex;align-items:center;gap:5px}
+.seg button[aria-pressed=true]:first-child{background:var(--teal);color:#fff}
+.seg button[aria-pressed=true]:last-child{background:var(--p4);color:#fff}
+.seg svg{width:16px;height:16px}
+.acts{margin-inline-start:auto;display:flex;gap:2px}
+.acts button{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--mute)}
+.acts button:hover{background:var(--soft);color:var(--ink)}
+.acts .send{color:var(--teal)}
+.empty{text-align:center;padding:40px 16px;color:var(--mute)}
+.empty svg{width:110px;height:110px;display:block;margin:0 auto 8px}
+.note{font-size:12px;color:var(--mute);margin:14px 0 0}
+.credit{text-align:center;font-size:14px;color:var(--mute);padding:26px 0 8px}
+.credit b{color:var(--coral);font-weight:800}
+</style>
+  <p class="note" id="sampleNote" hidden>کارهای فهرست نمونه‌اند؛ می‌توانید آن‌ها را حذف کنید.</p>
+  <div id="list"></div>
+  <p class="credit">طراحی: <b>محسن رحیم‌بیگی</b> · ویر نسخهٔ ۲٫۰</p>
+</main>
+
+<style>
+.page{padding-top:6px}
+.page h2{font-size:24px;margin:18px 0 12px;font-weight:900}
+.card{background:var(--card);border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:0 1px 0 var(--line)}
+.card h3{margin:0 0 10px;font-size:15px;color:var(--mute);font-weight:700}
+.prof{display:flex;gap:14px;align-items:center}
+.pav{width:92px;height:92px;flex:none;border-radius:50%;overflow:hidden;background:linear-gradient(150deg,var(--coral2),var(--coral));color:#fff;display:grid;place-items:center;font-size:38px;font-weight:800;box-shadow:0 0 0 4px var(--card),0 0 0 6px var(--coral)}
+.pf{flex:1;display:grid;gap:8px}
+.in{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--soft);font-size:16px}
+.in:focus{border-color:var(--coral);outline:none}
+.pbtn{display:flex;gap:6px;flex-wrap:wrap}
+.btn{min-height:46px;border-radius:14px;padding:0 18px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.btn.main{background:var(--coral);color:#fff;box-shadow:0 10px 20px -12px var(--coral)}
+.btn.ghost{border:1.5px solid var(--line);background:var(--card)}
+.btn.sm{min-height:40px;padding:0 12px;font-size:13px}
+.fld{display:grid;gap:6px;margin-top:12px}
+.fld:first-of-type{margin-top:0}
+.lbl{font-size:13px;color:var(--mute)}
+.err{font-size:13px;color:var(--p1)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;font-size:15px;border-top:1px solid var(--line)}
+.sw:first-child{border-top:0}
+.sw input{appearance:none;-webkit-appearance:none;width:52px;height:30px;border-radius:99px;background:var(--line);position:relative;flex:none;cursor:pointer;transition:background .2s}
+.sw input::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:right .2s}
+.sw input:checked{background:var(--teal)}
+.sw input:checked::after{right:25px}
+.tonerow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.vol{width:100%;accent-color:var(--coral);height:36px}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0;line-height:1.8}
+</style>
+<section class="wrap page" id="viewSet" hidden aria-labelledby="setT">
+  <h2 id="setT">تنظیمات</h2>
+  <div class="card">
+    <div class="prof">
+      <div class="pav"><img id="pavImg" alt="عکس پروفایل" hidden><span id="pavIni"></span></div>
+      <div class="pf">
+        <span class="lbl">نام شما</span>
+        <input class="in" id="uname" maxlength="40" placeholder="مثلاً محسن">
+        <div class="pbtn"><label class="btn ghost sm" for="avFile">انتخاب عکس پروفایل</label><button class="btn ghost sm" id="avDel">حذف عکس</button></div>
+      </div>
+    </div>
+    <input type="file" id="avFile" accept="image/*" hidden>
+  </div>
+  <div class="card">
+    <h3>پیامک</h3>
+    <div class="fld"><span class="lbl">شمارهٔ موبایل خودم</span><input class="in" id="phone" type="tel" inputmode="tel" dir="ltr" placeholder="09xxxxxxxxx"><span class="err" id="phErr" hidden>شماره درست نیست؛ مثل ۰۹۱۲۳۴۵۶۷۸۹</span></div>
+    <label class="sw" style="margin-top:8px">پیامک برای کارهای تازه به‌طور پیش‌فرض «بفرستم» باشد<input type="checkbox" id="autoSms"></label>
+  </div>
+  <div class="card">
+    <h3>هشدار</h3>
+    <div class="fld"><span class="lbl">زمان هشدار</span>
+      <select class="in" id="lead"><option value="0">سر وقت</option><option value="5">۵ دقیقه قبل</option><option value="15">۱۵ دقیقه قبل</option><option value="30">۳۰ دقیقه قبل</option><option value="60">یک ساعت قبل</option></select></div>
+    <label class="sw" style="margin-top:8px">صدای زنگ هشدار<input type="checkbox" id="sound"></label>
+    <div class="fld"><span class="lbl">صدای زنگ</span>
+      <div class="tonerow"><select class="in" id="tone">
+        <option value="classic">زنگ کلاسیک</option><option value="soft">ملودی آرام</option><option value="digital">بیپ دیجیتال</option>
+        <option value="chime">زنگوله</option><option value="strong">آلارم قوی</option><option value="system">زنگ‌های خود گوشی…</option>
+      </select><button class="btn ghost" id="tonePrev"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>پخش</button></div></div>
+    <div class="fld"><span class="lbl">بلندی صدا: <b id="volV">۸۰ درصد</b></span><input type="range" class="vol" id="vol" min="5" max="100" step="5"></div>
+    <label class="sw">لرزش گوشی<input type="checkbox" id="vib"></label>
+    <button class="btn ghost" id="notifBtn" style="width:100%;margin-top:8px">اجازهٔ اعلان و پیامک</button>
+    <p class="hint">در اپ اندروید، هشدار حتی با بسته بودن اپ می‌آید و پیامک مستقیم از سیم‌کارت به شمارهٔ شما فرستاده می‌شود (طبق تعرفهٔ اپراتور). در مرورگر، هشدار فقط وقتی صفحه باز است کار می‌کند و برنامهٔ پیامک با متن آماده باز می‌شود.</p>
+  </div>
+  <p class="credit">طراحی: <b>محسن رحیم‌بیگی</b> · ویر نسخهٔ ۲٫۰</p>
+</section>
+
+<style>
+.nav{position:fixed;inset:auto 0 0 0;z-index:15;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px 0 calc(8px + var(--sb));display:grid;grid-template-columns:1fr 90px 1fr;align-items:center}
+.nav>button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;color:var(--mute);min-height:50px;justify-content:center}
+.nav>button[aria-current=page]{color:var(--coral)}
+.fab{justify-self:center;width:64px;height:64px;border-radius:22px;background:linear-gradient(150deg,var(--coral2),var(--coral));color:#fff;display:grid;place-items:center;margin-top:-34px;box-shadow:0 14px 26px -10px var(--coral),0 0 0 6px var(--bg)}
+.fab svg{width:30px;height:30px}
+</style>
+<nav class="nav" aria-label="پیمایش">
+  <button id="navTasks" aria-current="page"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>کارها</button>
+  <button class="fab" id="fab" aria-label="کار تازه"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button id="navSet"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>تنظیمات</button>
+</nav>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(20,10,15,.5);display:grid;align-items:end}
+.panel{background:var(--card);border-radius:28px 28px 0 0;padding:10px max(5vw,18px) calc(20px + var(--sb));max-width:640px;width:100%;margin:0 auto;max-height:94vh;overflow-y:auto;animation:up .25s ease}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 10px}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.panel h2{margin:0 0 12px;font-size:21px;font-weight:900}
+.f{display:grid;gap:10px}
+.f textarea{min-height:64px;resize:vertical}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.jal{font-size:13px;color:var(--teal);font-weight:700;margin-top:-4px}
+.pri{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pri button{min-height:44px;border-radius:13px;border:1.5px solid var(--line);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
+.pri i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.pri button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.pri button[aria-pressed=true] i{background:#fff}
+.smsrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;min-height:48px;background:var(--soft);border-radius:14px;padding:6px 6px 6px 6px;padding-inline-start:14px}
+.fa{display:flex;gap:10px;margin-top:4px}
+.fa .main{flex:1;font-size:17px}
+@media(max-width:400px){.pri{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="sheet" id="formSheet" hidden>
+  <div class="panel" role="dialog" aria-labelledby="formT">
+    <div class="grab"></div>
+    <h2 id="formT">کار تازه</h2>
+    <form class="f" id="form" autocomplete="off">
+      <input class="in" id="title" required maxlength="120" placeholder="چه کاری باید انجام شود؟">
+      <textarea class="in" id="note" maxlength="400" placeholder="توضیح (اختیاری)"></textarea>
+      <div class="row">
+        <label class="fld"><span class="lbl">تاریخ</span><input class="in" type="date" id="date" required></label>
+        <label class="fld" style="margin-top:0"><span class="lbl">ساعت</span><input class="in" type="time" id="time" required></label>
+      </div>
+      <div class="jal" id="jal"></div>
+      <span class="lbl">اولویت</span>
+      <div class="pri" id="pri">
+        <button type="button" data-p="1" style="--c:var(--p1)"><i></i>فوری</button>
+        <button type="button" data-p="2" style="--c:var(--p2)"><i></i>مهم</button>
+        <button type="button" data-p="3" style="--c:var(--p3)"><i></i>عادی</button>
+        <button type="button" data-p="4" style="--c:var(--p4)"><i></i>کم</button>
+      </div>
+      <div class="smsrow"><span>پیامک یادآوری</span><div class="seg" id="smsSeg" role="group" aria-label="پیامک"><button type="button" data-v="1">بفرستم</button><button type="button" data-v="0">نفرستم</button></div></div>
+      <div class="fa"><button class="btn main" id="saveBtn" type="submit">ثبت یادآوری</button><button class="btn ghost" id="cancelForm" type="button">انصراف</button></div>
+    </form>
+  </div>
+</div>
+
+<style>
+.alarm{position:fixed;inset:0;z-index:30;background:radial-gradient(circle at 50% 35%,var(--coral2),var(--coral) 45%,#b8261f);color:#fff;display:grid;place-items:center;padding:24px;text-align:center}
+.bellw{position:relative;width:150px;height:150px;margin:0 auto 14px}
+.bellw i{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(255,255,255,.6);animation:pulse 1.8s ease-out infinite}
+.bellw i:nth-child(2){animation-delay:.6s}.bellw i:nth-child(3){animation-delay:1.2s}
+@keyframes pulse{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}
+.bell{position:absolute;inset:20px;animation:ring 1s ease-in-out infinite;transform-origin:50% 10%}
+@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
+.alarm h2{font-size:clamp(26px,7vw,40px);line-height:1.25;margin:4px 0;overflow-wrap:anywhere}
+.alarm p{margin:0 0 22px;opacity:.95}
+.alarm .fa{flex-wrap:wrap;justify-content:center;max-width:460px;margin:0 auto}
+.alarm .btn{flex:1 1 170px;background:#fff;color:var(--coral)}
+.alarm .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.65)}
+.toast{position:fixed;bottom:calc(96px + var(--sb));inset-inline:0;margin:0 auto;width:max-content;max-width:92vw;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;z-index:40;display:flex;gap:14px;align-items:center;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast button{color:var(--sun);font-weight:800;min-height:36px}
+</style>
+<div class="alarm" id="alarm" hidden role="alertdialog" aria-labelledby="alT">
+  <div>
+    <div class="bellw"><i></i><i></i><i></i><svg class="bell" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8c-9 0-15 6.8-15 15.5V34l-6 7.5h42L47 34V23.5C47 14.8 41 8 32 8z" fill="#fff"/><circle cx="32" cy="48" r="5" fill="#ffbf3c"/></svg></div>
+    <h2 id="alT"></h2>
+    <p id="alW"></p>
+    <div class="fa">
+      <button class="btn" id="alDone">انجام شد</button>
+      <button class="btn" id="alSms">ارسال پیامک</button>
+      <button class="btn ghost" id="alSnooze">۱۰ دقیقه بعد</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden><span id="toastT"></span><button id="toastB" hidden></button></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const PR={1:['فوری','var(--p1)'],2:['مهم','var(--p2)'],3:['عادی','var(--p3)'],4:['کم','var(--p4)']};
+const fa=n=>Number(n).toLocaleString('fa-IR');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(o,d)=>new Intl.DateTimeFormat('fa-IR-u-ca-persian',o).format(d);
+const jDate=d=>fmt({weekday:'long',day:'numeric',month:'long'},d);
+const jTime=d=>new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit'}).format(d);
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const localTime=d=>`${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const toFa=s=>String(s).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const toEn=s=>String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const NA=window.Android||null;
+const icons={
+  check:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  sms:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4" stroke-linecap="round"/></svg>',
+  edit:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>',
+  del:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+  clock:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>',
+  on:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  off:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  user:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.4 4.2-7 8.5-7s7.7 2.6 8.5 7z"/></svg>'
+};
+
+/* ---------- state ---------- */
+let S={tasks:[],set:{phone:'',lead:0,sound:true,vib:true,autoSms:true,tone:'classic',vol:80,name:'',avatar:''},sample:false};
+try{const raw=localStorage.getItem('vir.v1')||localStorage.getItem('yadban.v1');if(raw){const o=JSON.parse(raw);S.tasks=Array.isArray(o.tasks)?o.tasks:[];S.set=Object.assign(S.set,o.set||{});S.sample=!!o.sample;S.seeded=!!o.seeded}}catch(e){}
+const smsOn=t=>t.sms===undefined?S.set.autoSms!==false:!!t.sms;
+const smsText=t=>{const d=new Date(t.due);return `ویر | ${PR[t.p][0]}\n${t.title}${t.note?'\n'+t.note:''}\nزمان: ${jDate(d)}، ساعت ${jTime(d)}`};
+let ready=false;
+function save(){try{localStorage.setItem('vir.v1',JSON.stringify(S))}catch(e){toast('حافظهٔ مرورگر پر است؛ عکس پروفایل کوچک‌تری انتخاب کنید')}syncNative()}
+function syncNative(){if(!NA||!ready)return;try{NA.setSound(S.set.tone||'classic',S.set.vol??80,S.set.sound!==false)}catch(e){}
+  try{const lead=(+S.set.lead||0)*6e4,ph=toEn(S.set.phone||'').replace(/[^\d+]/g,'');
+  NA.syncAll(JSON.stringify(S.tasks.filter(t=>!t.done&&t.due-lead>Date.now()).map(t=>({id:t.id,at:t.due-lead,title:t.title,body:PR[t.p][0]+' · '+jTime(new Date(t.due))+(t.note?' · '+t.note:''),sms:smsText(t),phone:ph,auto:smsOn(t)&&!!ph}))))}catch(e){}}
+if(!S.tasks.length&&!S.seeded){
+  const n=Date.now(),mk=(h,t,p,note,sms)=>({id:Math.random().toString(36).slice(2),title:t,note,due:n+Math.round(h*36e5),p,sms,done:false,alerted:false,created:n});
+  S.tasks=[mk(1,'تصحیح برگه‌های امتحان ریاضی',1,'کلاس محاسبات عددی',true),mk(3,'ارسال مقاله برای داور',2,'',true),mk(26,'خرید کتاب برای کتابخانه',3,'',false),mk(50,'مرتب کردن پوشه‌های کلاس',4,'',false)];
+  S.seeded=true;S.sample=true;try{localStorage.setItem('vir.v1',JSON.stringify(S))}catch(e){}
+}
+
+/* ---------- toast ---------- */
+let tT;
+function toast(msg,btn,fn){$('#toastT').textContent=msg;const b=$('#toastB');b.hidden=!btn;if(btn){b.textContent=btn;b.onclick=()=>{$('#toast').hidden=true;fn()}}$('#toast').hidden=false;clearTimeout(tT);tT=setTimeout(()=>$('#toast').hidden=true,btn?7000:3000)}
+
+/* ---------- header ---------- */
+function paintAv(img,ini,src,name){if(src){img.src=src;img.hidden=false;ini.hidden=true}else{img.hidden=true;img.removeAttribute('src');ini.hidden=false;const c=(name||'').trim().charAt(0);if(c)ini.textContent=c;else ini.innerHTML=icons.user}}
+function header(){const d=new Date(),h=d.getHours();
+  const part=h<5?'شب بخیر':h<12?'صبح بخیر':h<17?'روز بخیر':h<20?'عصر بخیر':'شب بخیر';
+  $('#hello').textContent=S.set.name?`${part}، ${S.set.name}!`:`${part}!`;
+  $('#today').textContent=jDate(d)+' · '+jTime(d);
+  paintAv($('#avImg'),$('#avIni'),S.set.avatar,S.set.name);
+  const td=S.tasks.filter(t=>dkey(new Date(t.due))===dkey(d)),dn=td.filter(t=>t.done).length,pc=td.length?Math.round(dn/td.length*100):0;
+  $('#ringC').setAttribute('stroke-dasharray',`${pc} 100`);$('#ringT').textContent=fa(pc)+'٪';
+  const nx=S.tasks.filter(t=>!t.done&&t.due>=Date.now()).sort((a,b)=>a.due-b.due)[0];
+  $('#progT').innerHTML=(td.length?`امروز <strong>${fa(dn)}</strong> از <strong>${fa(td.length)}</strong> کار انجام شده`:'امروز کاری ثبت نشده')+
+    (nx?`<small>بعدی: ${esc(nx.title)} · ${isToday(nx.due)?'':jDate(new Date(nx.due))+'، '}ساعت ${jTime(new Date(nx.due))}</small>`:'<small>کار پیش رویی ندارید</small>');
+}
+const isToday=t=>dkey(new Date(t))===dkey(new Date());
+
+/* ---------- day strip ---------- */
+let selDay=null;
+function days(){const base=new Date();base.setHours(12,0,0,0);let h='';
+  for(let i=0;i<7;i++){const d=new Date(base.getTime()+i*864e5),k=dkey(d),c=S.tasks.filter(t=>!t.done&&dkey(new Date(t.due))===k).length;
+    h+=`<button class="day${i===0?' now':''}" data-k="${k}" aria-pressed="${selDay===k}"><small>${i===0?'امروز':fmt({weekday:'short'},d)}</small><b>${fmt({day:'numeric'},d)}</b>${c?'<i></i>':''}</button>`}
+  $('#days').innerHTML=h}
+$('#days').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)return;selDay=selDay===b.dataset.k?null:b.dataset.k;days();render()});
+
+/* ---------- list ---------- */
+let filter='open';
+const rel=t=>{const diff=t-Date.now(),a=Math.abs(diff),rf=new Intl.RelativeTimeFormat('fa',{numeric:'auto'});
+  if(a<6e4)return 'همین حالا';if(a<36e5)return rf.format(Math.round(diff/6e4),'minute');if(a<864e5)return rf.format(Math.round(diff/36e5),'hour');return rf.format(Math.round(diff/864e5),'day')};
+function card(t){const[pn,pc]=PR[t.p],d=new Date(t.due),now=Date.now(),late=!t.done&&t.due<now,soon=!t.done&&!late&&t.due-now<36e5,on=smsOn(t);
+  return `<li class="task${t.done?' done':''}" style="--c:${pc}" data-id="${esc(t.id)}">
+  <div class="th"><button class="chk" data-a="done" aria-label="${t.done?'برگرداندن':'انجام شد'}">${t.done?icons.check:''}</button>
+   <div class="tb"><h3>${esc(t.title)}</h3>${t.note?`<p>${esc(t.note)}</p>`:''}</div><span class="tag">${pn}</span></div>
+  <div class="meta"><span class="t">${icons.clock} ${jDate(d)}، ${jTime(d)}</span><span class="${late?'late':soon?'soon':''}">${t.done?'انجام شد':late?'عقب‌افتاده · '+rel(t.due):rel(t.due)}</span></div>
+  <div class="row2"><span class="lbl">پیامک:</span><span class="seg" role="group" aria-label="پیامک این کار"><button data-a="smsyes" aria-pressed="${on}">${on?icons.on:''}بفرستم</button><button data-a="smsno" aria-pressed="${!on}">${!on?icons.off:''}نفرستم</button></span>
+   <span class="acts"><button class="send" data-a="sms" aria-label="ارسال پیامک الان">${icons.sms}</button><button data-a="edit" aria-label="ویرایش">${icons.edit}</button><button data-a="del" aria-label="حذف">${icons.del}</button></span></div></li>`}
+function render(){
+  const q=$('#q').value.trim(),now=Date.now();
+  let L=S.tasks.filter(t=>{
+    if(q&&!(t.title+' '+(t.note||'')).includes(q))return false;
+    if(selDay&&dkey(new Date(t.due))!==selDay)return false;
+    if(filter==='done')return t.done;
+    if(filter==='urgent')return !t.done&&t.p==1;
+    if(filter==='late')return !t.done&&t.due<now;
+    if(filter==='sms')return !t.done&&smsOn(t);
+    return true});
+  L.sort((a,b)=>a.done-b.done||(a.done?b.due-a.due:a.due-b.due)||a.p-b.p);
+  const tk=dkey(new Date()),tm=dkey(new Date(Date.now()+864e5)),G=[['late','عقب‌افتاده',[]],['today','امروز',[]],['tom','فردا',[]],['later','روزهای بعد',[]],['done','انجام‌شده',[]]];
+  for(const t of L){const k=dkey(new Date(t.due));const g=t.done?4:t.due<now?0:k===tk?1:k===tm?2:3;G[g][2].push(t)}
+  for(const g of G.slice(0,4))g[2].sort((a,b)=>a.p-b.p||a.due-b.due);
+  const html=G.filter(g=>g[2].length).map(g=>`<div class="grp ${g[0]}">${g[1]}<span>${fa(g[2].length)}</span></div><ul class="list">${g[2].map(card).join('')}</ul>`).join('');
+  $('#list').innerHTML=html||`<div class="empty"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="var(--line)"/><path d="M20 33l8 8 16-17" stroke="var(--teal)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>${q||selDay||filter!=='open'?'کاری با این مشخصات نیست.':'اینجا خالی است. با دکمهٔ «+» کار تازه ثبت کنید.'}</div>`;
+  $('#sampleNote').hidden=!S.sample;header();
+}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;document.querySelectorAll('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+$('#sToggle').addEventListener('click',()=>{const q=$('#q');q.hidden=!q.hidden;if(!q.hidden)q.focus();else{q.value='';render()}});
+$('#q').addEventListener('input',render);
+$('#list').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const id=b.closest('.task').dataset.id,t=S.tasks.find(x=>x.id===id);if(!t)return;const a=b.dataset.a;
+  if(a==='done'){t.done=!t.done;if(!t.done&&t.due>Date.now())t.alerted=false;save();render();days();if(t.done)toast('آفرین! انجام شد')}
+  if(a==='smsyes'||a==='smsno'){t.sms=a==='smsyes';save();render();toast(t.sms?'برای این کار پیامک فرستاده می‌شود':'برای این کار پیامک فرستاده نمی‌شود')}
+  if(a==='sms')sendSms(t);
+  if(a==='edit')openForm(t);
+  if(a==='del'){const i=S.tasks.indexOf(t);S.tasks.splice(i,1);if(S.sample&&!S.tasks.length)S.sample=false;save();render();days();toast('حذف شد','برگرداندن',()=>{S.tasks.splice(i,0,t);save();render();days()})}
+});
+
+/* ---------- form ---------- */
+let editId=null,pri=2;
+const setPri=p=>{pri=p;document.querySelectorAll('#pri button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p==p)))};
+let smsChoice=true;const segSync=()=>document.querySelectorAll('#smsSeg button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v==='1')===smsChoice)));
+const formDue=()=>{const[y,m,d]=$('#date').value.split('-').map(Number);const[h,mi]=$('#time').value.split(':').map(Number);return new Date(y,m-1,d,h,mi).getTime()};
+const showJal=()=>{const t=formDue();$('#jal').textContent=isNaN(t)?'':'به تاریخ شمسی: '+jDate(new Date(t))+'، ساعت '+jTime(new Date(t))};
+function openForm(t){editId=t?t.id:null;$('#form').reset();
+  let d;if(t)d=new Date(t.due);else{d=new Date(Date.now()+36e5);d.setMinutes(Math.ceil(d.getMinutes()/5)*5,0,0);if(selDay&&selDay!==dkey(new Date())){const[y,m,dd]=selDay.split('-').map(Number);d=new Date(y,m-1,dd,9,0)}}
+  $('#title').value=t?t.title:'';$('#note').value=t?t.note||'':'';$('#date').value=dkey(d);$('#time').value=localTime(d);
+  setPri(t?t.p:2);smsChoice=t?smsOn(t):S.set.autoSms!==false;segSync();showJal();
+  $('#formT').textContent=t?'ویرایش کار':'کار تازه';$('#saveBtn').textContent=t?'ذخیرهٔ تغییرات':'ثبت یادآوری';
+  $('#formSheet').hidden=false;setTimeout(()=>$('#title').focus(),60)}
+const closeForm=()=>{$('#formSheet').hidden=true;editId=null};
+$('#fab').addEventListener('click',()=>{unlockAudio();showView('tasks');openForm(null)});
+$('#cancelForm').addEventListener('click',closeForm);
+$('#formSheet').addEventListener('click',e=>{if(e.target.id==='formSheet')closeForm()});
+['date','time'].forEach(i=>$('#'+i).addEventListener('input',showJal));
+$('#pri').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPri(+b.dataset.p)});
+$('#smsSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;smsChoice=b.dataset.v==='1';segSync()});
+$('#form').addEventListener('submit',e=>{e.preventDefault();unlockAudio();
+  const title=$('#title').value.trim();if(!title){$('#title').focus();return}const due=formDue();if(isNaN(due))return;
+  const note=$('#note').value.trim();let t;
+  if(editId){t=S.tasks.find(x=>x.id===editId);if(!t)return;const moved=t.due!==due;Object.assign(t,{title,note,due,p:pri,sms:smsChoice});if(moved&&due>Date.now())t.alerted=false}
+  else{t={id:Math.random().toString(36).slice(2),title,note,due,p:pri,sms:smsChoice,done:false,alerted:due<=Date.now()?false:false,created:Date.now()};S.tasks.push(t)}
+  const was=!!editId;save();closeForm();render();days();
+  if(smsChoice&&!S.set.phone)toast('برای پیامک، شمارهٔ موبایل را در تنظیمات وارد کنید','تنظیمات',()=>showView('set'));
+  else toast((was?'ویرایش ذخیره شد':'یادآوری ثبت شد')+(smsChoice?'؛ پیامک فرستاده می‌شود':'؛ بدون پیامک'));
+});
+
+/* ---------- SMS ---------- */
+const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function sendSms(t){const ph=toEn(S.set.phone||'').replace(/[^\d+]/g,'');
+  if(!ph){toast('اول شمارهٔ موبایل خود را در تنظیمات وارد کنید','تنظیمات',()=>showView('set'));return}
+  if(NA){let r='';try{r=NA.sendSms(ph,smsText(t))}catch(e){r='err'}
+    toast(r==='ok'?'پیامک به '+toFa(ph)+' فرستاده شد':r==='perm'?'اجازهٔ ارسال پیامک را بدهید و دوباره بزنید':'برنامهٔ پیامک باز شد؛ دکمهٔ ارسال را بزنید');return}
+  const a=document.createElement('a');a.href=`sms:${ph}${isIOS?'&':'?'}body=${encodeURIComponent(smsText(t))}`;document.body.appendChild(a);try{a.click()}catch(e){}a.remove();
+  toast('برنامهٔ پیامک گوشی باز شد؛ دکمهٔ ارسال را بزنید','کپی متن',()=>{try{navigator.clipboard.writeText(smsText(t));toast('متن پیامک کپی شد')}catch(e){}})}
+
+/* ---------- sound ---------- */
+let audioCtx=null,toneOut=null;
+function unlockAudio(){if(!audioCtx){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume().catch(()=>{})}
+document.addEventListener('pointerdown',unlockAudio,{passive:true});
+function beep(f,st,len,type,gain,dest){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(f,st);g.gain.setValueAtTime(.0001,st);g.gain.exponentialRampToValueAtTime(Math.max(gain,.0002),st+.015);g.gain.exponentialRampToValueAtTime(.0001,st+len);o.connect(g).connect(dest);o.start(st);o.stop(st+len+.03)}
+function pattern(id,t0,v,dest){
+  if(id==='soft'){[523,659,784,1047,784,659].forEach((f,i)=>beep(f,t0+i*.32,.9,'sine',.3*v,dest));return 2.4}
+  if(id==='digital'){for(let i=0;i<4;i++)beep(2000,t0+i*.14,.08,'square',.12*v,dest);return 1}
+  if(id==='chime'){[[1568,0],[1319,.25],[1047,.5],[1319,.75]].forEach(([f,d])=>{beep(f,t0+d,1.4,'sine',.28*v,dest);beep(f*2.76,t0+d,.6,'sine',.08*v,dest)});return 2}
+  if(id==='strong'){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sawtooth';o.frequency.setValueAtTime(600,t0);o.frequency.linearRampToValueAtTime(1200,t0+.5);o.frequency.linearRampToValueAtTime(600,t0+1);g.gain.setValueAtTime(.14*v,t0);g.gain.setValueAtTime(.0001,t0+.98);o.connect(g).connect(dest);o.start(t0);o.stop(t0+1);return 1}
+  [880,1175,1568].forEach((f,i)=>beep(f,t0+i*.18,.3,'sine',.35*v,dest));return 2}
+function stopTone(){if(toneOut){try{toneOut.disconnect()}catch(e){}toneOut=null}}
+function playTone(id,vol,secs){stopTone();unlockAudio();if(!audioCtx)return;try{const v=Math.max(.03,(+vol||80)/100);toneOut=audioCtx.createGain();toneOut.connect(audioCtx.destination);let t=audioCtx.currentTime+.05;const end=t+secs;while(t<end)t+=pattern(id==='system'?'classic':id,t,v,toneOut)}catch(e){}}
+
+/* ---------- alarm ---------- */
+let current=null;
+function fire(t){current=t;t.alerted=true;save();
+  $('#alT').textContent=t.title;$('#alW').textContent=`${PR[t.p][0]} · ${jDate(new Date(t.due))}، ساعت ${jTime(new Date(t.due))}`;
+  $('#alSms').hidden=false;$('#alarm').hidden=false;
+  if(S.set.sound!==false&&!NA)playTone(S.set.tone||'classic',S.set.vol??80,20);
+  if(S.set.vib!==false)try{navigator.vibrate&&navigator.vibrate([400,200,400,200,600])}catch(e){}
+  try{if(!NA&&'Notification' in window&&Notification.permission==='granted')new Notification('ویر: '+t.title,{body:PR[t.p][0]+' · '+jTime(new Date(t.due)),tag:t.id})}catch(e){}
+  try{document.title='🔔 '+t.title}catch(e){}}
+const closeAlarm=()=>{$('#alarm').hidden=true;stopTone();document.title='ویر؛ یادآور کارها';current=null;render();days();check()};
+function check(){if(!$('#alarm').hidden)return;const lead=(+S.set.lead||0)*6e4,now=Date.now();const t=S.tasks.filter(t=>!t.done&&!t.alerted&&t.due-lead<=now).sort((a,b)=>a.p-b.p||a.due-b.due)[0];if(t)fire(t)}
+$('#alDone').addEventListener('click',()=>{if(current){current.done=true;save()}closeAlarm();toast('آفرین! انجام شد')});
+$('#alSms').addEventListener('click',()=>{if(current)sendSms(current)});
+$('#alSnooze').addEventListener('click',()=>{if(current){current.due=Date.now()+10*6e4+(+S.set.lead||0)*6e4;current.alerted=false;save()}closeAlarm();toast('۱۰ دقیقه دیگر دوباره یادآوری می‌کنم')});
+
+/* ---------- views ---------- */
+function showView(v){const set=v==='set';$('#viewTasks').hidden=set;$('#viewSet').hidden=!set;
+  $('#navTasks').toggleAttribute('aria-current',!set);$('#navSet').toggleAttribute('aria-current',set);
+  if(set){$('#navSet').setAttribute('aria-current','page');fillSet()}else{$('#navTasks').setAttribute('aria-current','page');stopTone()}
+  window.scrollTo(0,0)}
+$('#navTasks').addEventListener('click',()=>showView('tasks'));
+$('#navSet').addEventListener('click',()=>showView('set'));
+$('#avBtn').addEventListener('click',()=>showView('set'));
+
+/* ---------- settings (auto-save) ---------- */
+let sysTitle='';try{if(NA)sysTitle=NA.toneTitle()||''}catch(e){}
+function sysOpt(){const o=$('#tone option[value=system]');if(!NA){o.hidden=true;o.disabled=true}else o.textContent=sysTitle?'زنگ گوشی: '+sysTitle:'زنگ‌های خود گوشی…'}
+function fillSet(){const s=S.set;$('#uname').value=s.name||'';$('#phone').value=s.phone?toFa(s.phone):'';$('#phErr').hidden=true;$('#lead').value=s.lead||0;
+  $('#sound').checked=s.sound!==false;$('#vib').checked=s.vib!==false;$('#autoSms').checked=s.autoSms!==false;$('#tone').value=s.tone||'classic';$('#vol').value=s.vol??80;
+  $('#volV').textContent=fa($('#vol').value)+' درصد';sysOpt();paintAv($('#pavImg'),$('#pavIni'),s.avatar,s.name)}
+let sT;const saved=()=>{save();header();clearTimeout(sT);sT=setTimeout(()=>toast('تنظیمات ذخیره شد'),400)};
+$('#uname').addEventListener('change',()=>{S.set.name=$('#uname').value.trim();paintAv($('#pavImg'),$('#pavIni'),S.set.avatar,S.set.name);saved()});
+$('#phone').addEventListener('change',()=>{const ph=toEn($('#phone').value).replace(/[^\d+]/g,'');
+  if(ph&&!/^(\+98|0098|0)?9\d{9}$/.test(ph)){$('#phErr').hidden=false;return}$('#phErr').hidden=true;S.set.phone=ph;$('#phone').value=toFa(ph);saved()});
+$('#lead').addEventListener('change',()=>{S.set.lead=+$('#lead').value;S.tasks.forEach(t=>{if(!t.done&&t.due-S.set.lead*6e4>Date.now())t.alerted=false});saved()});
+['sound','vib','autoSms'].forEach(k=>$('#'+k).addEventListener('change',()=>{S.set[k]=$('#'+k).checked;saved()}));
+$('#tone').addEventListener('change',()=>{const v=$('#tone').value;if(v==='system'&&NA){try{NA.pickTone()}catch(e){}return}S.set.tone=v;saved()});
+window.onTonePicked=title=>{sysTitle=title||'';sysOpt();$('#tone').value='system';S.set.tone='system';saved()};
+$('#vol').addEventListener('input',()=>{$('#volV').textContent=fa($('#vol').value)+' درصد'});
+$('#vol').addEventListener('change',()=>{S.set.vol=+$('#vol').value;saved()});
+$('#tonePrev').addEventListener('click',()=>{const id=$('#tone').value,v=+$('#vol').value;if(NA){try{NA.previewTone(id,v)}catch(e){}}else playTone(id,v,4)});
+$('#notifBtn').addEventListener('click',async()=>{if(NA){try{NA.requestPerms()}catch(e){}toast('اجازه‌های اعلان و پیامک را تأیید کنید');return}
+  try{if(!('Notification' in window))throw 0;const r=await Notification.requestPermission();toast(r==='granted'?'اعلان‌ها فعال شد':'مرورگر اجازهٔ اعلان نداد؛ هشدار داخل برنامه کار می‌کند')}catch(e){toast('این مرورگر اعلان را پشتیبانی نمی‌کند')}});
+function readAv(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const s=256,c=document.createElement('canvas');c.width=c.height=s;const k=Math.max(s/im.width,s/im.height),w=im.width*k,h=im.height*k;c.getContext('2d').drawImage(im,(s-w)/2,(s-h)/2,w,h);res(c.toDataURL('image/jpeg',.85))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
+$('#avFile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  try{S.set.avatar=await readAv(f);paintAv($('#pavImg'),$('#pavIni'),S.set.avatar,S.set.name);saved()}catch(err){toast('این عکس خوانده نشد')}});
+$('#avDel').addEventListener('click',()=>{S.set.avatar='';paintAv($('#pavImg'),$('#pavIni'),'',S.set.name);saved()});
+
+/* ---------- start ---------- */
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#formSheet').hidden)closeForm()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();days();check()}});
+render();days();ready=true;syncNative();
+setInterval(()=>{header();check()},10000);
+setInterval(()=>{render();days()},60000);
+setTimeout(check,1200);
+}
+</script>
+</body>
+</html>

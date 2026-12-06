@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+ <defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a52"/><stop offset="1" stop-color="#d92b2b"/></linearGradient>
+  <linearGradient id="bell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffe9e3"/></linearGradient>
+  <radialGradient id="glow" cx=".3" cy=".2" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ </defs>
+ <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+ <rect width="512" height="512" rx="116" fill="url(#glow)"/>
+ <g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="16" opacity=".35">
+  <path d="M84 196a190 190 0 0 1 60-86"/><path d="M428 196a190 190 0 0 0-60-86"/>
+  <path d="M120 214a140 140 0 0 1 40-62" opacity=".7"/><path d="M392 214a140 140 0 0 0-40-62" opacity=".7"/>
+ </g>
+ <g transform="rotate(-9 256 270)">
+  <ellipse cx="256" cy="420" rx="128" ry="16" fill="#7a0f12" opacity=".28"/>
+  <circle cx="256" cy="388" r="30" fill="#ffc23c"/>
+  <path d="M256 104c-74 0-118 54-118 124v70l-38 48c-6 8 0 18 10 18h292c10 0 16-10 10-18l-38-48v-70c0-70-44-124-118-124z" fill="url(#bell)"/>
+  <path d="M168 238c0-50 24-86 66-98" stroke="#ffd2c6" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <text x="256" y="300" text-anchor="middle" font-family="Vazirmatn" font-weight="900" font-size="128" fill="#e0322a">ویر</text>
+  <!-- knot of remembering -->
+  <path d="M232 108c-16-34-58-40-66-18-8 22 38 30 66 18z" fill="#ffc23c" stroke="#e59a10" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M280 108c16-34 58-40 66-18 8 22-38 30-66 18z" fill="#ffc23c" stroke="#e59a10" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M244 112l-22 52M268 112l26 48" stroke="#ffc23c" stroke-width="13" stroke-linecap="round"/>
+  <circle cx="256" cy="106" r="20" fill="#ffc23c" stroke="#e59a10" stroke-width="5"/>
+ </g>
+</svg>
